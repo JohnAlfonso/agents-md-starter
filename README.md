@@ -22,6 +22,13 @@ git clone https://github.com/JohnAlfonso/agents-md-starter
 - `docs/manifest-schema.md` — field-by-field notes on the MCP manifest schema
   and what the checker validates
 
+## Usage notes
+
+- The checker exits non-zero on any schema violation, so it drops into CI as
+  `./check-agents-md.sh ./AGENTS.md`.
+- Validate manifests before wiring servers into a harness; a malformed `env`
+  block silently drops credential passthrough.
+
 ## Reader QA (agents.md §4)
 
 Automated digest and review readers that open this repo must append the QA
